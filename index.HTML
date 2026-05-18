@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SISTEM ADMINISTRASI KEUANGAN SEKOLAH SMK WIDYA BHAKTI</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#dcdcdc;
+}
+
+.container{
+    width:100%;
+    min-height:100vh;
+    padding:20px;
+}
+
+.header{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:45px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.3);
+}
+
+.title{
+    text-align:center;
+    color:#000080;
+    font-size:35px;
+    font-weight:bold;
+}
+
+.running{
+    background:#000080;
+    color:white;
+    padding:10px;
+    margin-bottom:25px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.menu{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.menu-item{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 3px 8px rgba(0,0,0,0.2);
+}
+
+.menu-item:hover{
+    transform:scale(1.05);
+    background:#dff1ff;
+}
+
+.menu-item img{
+    width:80px;
+    height:80px;
+}
+
+.menu-item h3{
+    margin-top:10px;
+    color:#000080;
+}
+
+.content{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.2);
+    overflow:auto;
+}
+
+.section{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    font-size:13px;
+}
+
+table, th, td{
+    border:1px solid #999;
+}
+
+th{
+    background:#000080;
+    color:white;
+    padding:8px;
+}
+
+td{
+    padding:8px;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:1px solid #aaa;
+}
+
+button{
+    padding:10px 20px;
+    background:#000080;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#0055aa;
+}
+
+.footer{
+    margin-top:20px;
+    text-align:center;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <div class="logo">🏫</div>
+
+    <div class="title">
+        SISTEM ADMINISTRASI KEUANGAN SEKOLAH <br>
+        SMK WIDYA BHAKTI
+    </div>
+</div>
+
+<div class="running">
+<marquee>
+SELAMAT DATANG DI SISTEM ADMINISTRASI KEUANGAN SEKOLAH SMK WIDYA BHAKTI
+</marquee>
+</div>
+
+<div class="menu">
+
+<div class="menu-item" onclick="showSection('tagihan')">
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+<h3>Data Tagihan</h3>
+</div>
+
+<div class="menu-item" onclick="showSection('karyawan')">
+<img src="https://cdn-icons-png.flaticon.com/512/1995/1995574.png">
+<h3>Data Karyawan</h3>
+</div>
+
+<div class="menu-item" onclick="showSection('siswa')">
+<img src="https://cdn-icons-png.flaticon.com/512/2922/2922510.png">
+<h3>Data Siswa</h3>
+</div>
+
+<div class="menu-item" onclick="showSection('spp')">
+<img src="https://cdn-icons-png.flaticon.com/512/2489/2489756.png">
+<h3>Data SPP</h3>
+</div>
+
+<div class="menu-item" onclick="showSection('buku')">
+<img src="https://cdn-icons-png.flaticon.com/512/3145/3145765.png">
+<h3>Data Buku</h3>
+</div>
+
+<div class="menu-item" onclick="showSection('sarpras')">
+<img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png">
+<h3>Data Sarana</h3>
+</div>
+
+</div>
+
+<div class="content">
+
+<div id="home" class="section active">
+<h2>Dashboard Utama</h2>
+<p style="margin-top:15px;">
+Aplikasi Sistem Administrasi Keuangan Sekolah SMK Widya Bhakti.
+Silahkan pilih menu untuk mengelola data sekolah.
+</p>
+</div>
+
+<!-- DATA TAGIHAN -->
+
+<div id="tagihan" class="section">
+
+<h2>Form Tagihan Siswa</h2>
+
+<label>Nama Siswa</label>
+<input type="text" placeholder="Masukkan Nama Siswa">
+
+<label>Kelas</label>
+<input type="text">
+
+<label>Bulan Tagihan</label>
+<select>
+<option>Januari</option>
+<option>Februari</option>
+<option>Maret</option>
+<option>April</option>
+<option>Mei</option>
+<option>Juni</option>
+<option>Juli</option>
+<option>Agustus</option>
+<option>September</option>
+<option>Oktober</option>
+<option>November</option>
+<option>Desember</option>
+</select>
+
+<label>Status Pembayaran</label>
+<select>
+<option>Belum Bayar</option>
+<option>Sudah Bayar</option>
+</select>
+
+<label>Total Tagihan</label>
+<input type="text" value="Rp 200.000">
+
+<button>Simpan Data</button>
+
+<table>
+
+<tr>
+<th>No</th>
+<th>Nama</th>
+<th>Kelas</th>
+<th>Bulan</th>
+<th>Status</th>
+<th>Tagihan</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Adela Noya Jehilat</td>
+<td>XI AK2</td>
+<td>Mei</td>
+<td style="color:red;font-weight:bold;">Belum Bayar</td>
+<td>Rp 200.000</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>ADRIANUS A. MENJENG</td>
+<td>XII AK1</td>
+<td>Mei</td>
+<td style="color:red;font-weight:bold;">Belum Bayar</td>
+<td>Rp 200.000</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- DATA KARYAWAN -->
+
+<div id="karyawan" class="section">
+
+<h2>Data Guru dan Pegawai</h2>
+
+<table>
+
+<tr>
+<th>No</th>
+<th>Nama</th>
+<th>NUPTK</th>
+<th>JK</th>
+<th>Tempat Lahir</th>
+<th>Tanggal Lahir</th>
+<th>Status</th>
+<th>Jenis PTK</th>
+<th>Gelar</th>
+<th>Jenjang</th>
+<th>Jurusan</th>
+<th>TMT Kerja</th>
+<th>Mengajar</th>
+<th>Total JJM</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Alfianus Wisandy</td>
+<td>7853764666110032</td>
+<td>L</td>
+<td>Cunca Lawar</td>
+<td>1986-05-21</td>
+<td>GTY/PTY</td>
+<td>Guru</td>
+<td>S.Pd</td>
+<td>S1</td>
+<td>Pendidikan Biologi</td>
+<td>2010-07-17</td>
+<td>Projek IPAS</td>
+<td>42</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>ANISIA SARISAFITRI</td>
+<td>5562778679230093</td>
+<td>P</td>
+<td>Meni</td>
+<td>2000-12-30</td>
+<td>GTY/PTY</td>
+<td>Guru</td>
+<td>S.Pd</td>
+<td>S1</td>
+<td>Bimbingan Konseling</td>
+<td>2024-07-01</td>
+<td>BK</td>
+<td>25</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>ANTONIUS NDORONG</td>
+<td>9859766667130252</td>
+<td>L</td>
+<td>Purek</td>
+<td>1988-05-27</td>
+<td>GTY/PTY</td>
+<td>Guru</td>
+<td>S.Kom</td>
+<td>S1</td>
+<td>Teknik Informatika</td>
+<td>2018-07-01</td>
+<td>Informatika</td>
+<td>38</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Bonefasius Mancuk</td>
+<td>1552751653200023</td>
+<td>L</td>
+<td>Lajar</td>
+<td>1973-12-20</td>
+<td>PNS</td>
+<td>Kepala Sekolah</td>
+<td>A.Md, S.E</td>
+<td>S1</td>
+<td>Akuntansi</td>
+<td>2012-12-01</td>
+<td>-</td>
+<td>24</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>YOSEFINA PISNITA DEWI</td>
+<td>5659772673230202</td>
+<td>P</td>
+<td>Tuke</td>
+<td>1994-03-27</td>
+<td>GTY/PTY</td>
+<td>Guru</td>
+<td>S.Pd</td>
+<td>S1</td>
+<td>Matematika</td>
+<td>2018-07-01</td>
+<td>Matematika</td>
+<td>29</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- DATA SISWA -->
+
+<div id="siswa" class="section">
+
+<h2>Database Siswa</h2>
+
+<table>
+
+<tr>
+<th>No</th>
+<th>Nama</th>
+<th>JK</th>
+<th>NISN</th>
+<th>Rombel</th>
+<th>Tempat Lahir</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Adela Noya Jehilat</td>
+<td>P</td>
+<td>0086855653</td>
+<td>XI AK2</td>
+<td>Ntango</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>ADRIANUS A. MENJENG</td>
+<td>L</td>
+<td>0082331059</td>
+<td>XII AK1</td>
+<td>Golo Welu</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>AFANDI ADUR</td>
+<td>L</td>
+<td>0086192528</td>
+<td>X PM2</td>
+<td>Jong</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Afranius Duan</td>
+<td>L</td>
+<td>0073975544</td>
+<td>XII AK2</td>
+<td>Golowatu</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>AFRIANUS ANGKUR</td>
+<td>L</td>
+<td>0074855341</td>
+<td>XI PM1</td>
+<td>REBAK</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Agustina Erika Jeramu</td>
+<td>P</td>
+<td>0087701944</td>
+<td>XII AK1</td>
+<td>Taga</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>ALFIANUS DAN</td>
+<td>L</td>
+<td>0105280603</td>
+<td>X PM2</td>
+<td>Wade</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>ANGELA IDA</td>
+<td>P</td>
+<td>0107339335</td>
+<td>X PM1</td>
+<td>NERENG</td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>BENEDIKTUS FIRTO</td>
+<td>L</td>
+<td>0081048517</td>
+<td>XI PM2</td>
+<td>NGAWUNG</td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>YUNITA WANDA JETIKA</td>
+<td>P</td>
+<td>0093121772</td>
+<td>X AK1</td>
+<td>Helung</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- DATA SPP -->
+
+<div id="spp" class="section">
+
+<h2>Data Pembayaran SPP</h2>
+
+<p style="margin-top:15px;">
+Biaya SPP Tahunan : <b>Rp 2.400.000</b>
+</p>
+
+<p style="margin-top:10px;">
+SPP Perbulan : <b>Rp 200.000</b>
+</p>
+
+<table>
+
+<tr>
+<th>No</th>
+<th>Nama Siswa</th>
+<th>Kelas</th>
+<th>Status</th>
+<th>Pembayaran</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Adela Noya Jehilat</td>
+<td>XI AK2</td>
+<td>Lunas</td>
+<td>Rp 200.000</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>ADRIANUS A. MENJENG</td>
+<td>XII AK1</td>
+<td>Belum Lunas</td>
+<td>Rp 0</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- DATA BUKU -->
+
+<div id="buku" class="section">
+
+<h2>Data Buku Sekolah</h2>
+
+<table>
+
+<tr>
+<th>No</th>
+<th>Nama Buku</th>
+<th>Kategori</th>
+<th>Jumlah</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Matematika</td>
+<td>Pelajaran</td>
+<td>120</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Bahasa Indonesia</td>
+<td>Pelajaran</td>
+<td>100</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Informatika</td>
+<td>Pelajaran</td>
+<td>80</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- SARPRAS -->
+
+<div id="sarpras" class="section">
+
+<h2>Data Sarana dan Prasarana</h2>
+
+<table>
+
+<tr>
+<th>No</th>
+<th>Nama Barang</th>
+<th>Jumlah</th>
+<th>Kondisi</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Komputer</td>
+<td>35</td>
+<td>Baik</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Meja Siswa</td>
+<td>250</td>
+<td>Baik</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Kursi Guru</td>
+<td>30</td>
+<td>Baik</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 SISTEM ADMINISTRASI KEUANGAN SEKOLAH SMK WIDYA BHAKTI
+</div>
+
+</div>
+
+<script>
+
+function showSection(id){
+
+    let sections=document.querySelectorAll('.section');
+
+    sections.forEach(function(section){
+        section.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+}
+
+</script>
+
+</body>
+</html>
